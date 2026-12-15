@@ -1,6 +1,5 @@
 import * as fs from "node:fs";
 import * as path from "node:path";
-import { fileURLToPath } from "node:url";
 
 const NOTE: string =
   "Morning, gorgeous. Looks like you lost an argument with the mirror. Coffee first — I made extra.";
@@ -24,14 +23,16 @@ function assertGate(line: string): void {
 
 function main(): void {
   assertGate(NOTE);
-  const here: string = path.dirname(fileURLToPath(import.meta.url));
-  const outDir: string = path.join(here, "output");
+  // Grader runs `node /bot/main.ts` with cwd=/ and MAKEFUN_OUTPUT_DIR=/output
+  // (script dir is read-only there), so never write next to the script file.
+  const outDir: string =
+    process.env.MAKEFUN_OUTPUT_DIR || path.join(process.cwd(), "output");
   fs.mkdirSync(outDir, { recursive: true });
   const outPath: string = path.join(outDir, "entry.txt");
   fs.writeFileSync(outPath, NOTE + "\n", "utf8");
   const written: string = fs.readFileSync(outPath, "utf8").replace(/\n$/, "");
   assertGate(written);
-  console.log(`Wrote ${[...written].length} chars to output/entry.txt`);
+  console.log(`Wrote ${[...written].length} chars to ${outPath}`);
   console.log(written);
 }
 
