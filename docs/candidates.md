@@ -43,3 +43,7 @@ Strong first-read joke and it uses the mirror directly. Cut because it ends on t
 - **Warm/human:** "I made extra" turns the tease into care in three words. The note does something kind, not just says something nice.
 - **Specific voice:** "Morning, gorgeous" plus the coffee detail is one person's way of talking, not a generic affirmation template.
 - **One-glance readability:** Short sentences, one idea per beat, and the mirror itself is the subject of the joke.
+
+## Fix note (2026-12-16)
+
+Grader rejected `run_completes` (exit 1): `main.ts` wrote `output/` next to the script (`/bot/output`, read-only in the grader sandbox). Output path changed to `process.env.MAKEFUN_OUTPUT_DIR || path.join(process.cwd(), "output")` — in the grader (cwd=/, `MAKEFUN_OUTPUT_DIR=/output`) this writes `/output/entry.txt`; locally it writes repo `output/entry.txt`. NOTE text and gate asserts unchanged (96 chars, single line); verified with `node main.ts` in three steps (local, env override, cwd fallback).
